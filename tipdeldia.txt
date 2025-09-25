@@ -1,0 +1,51 @@
+	cron.schedule("* * * * *", async () => {
+		const guild = client.guilds.cache.get("1212123794769055776");
+
+		// IDs de los 2 roles
+		const role1 = guild.roles.cache.get("1296293140335956041");
+		const role2 = guild.roles.cache.get("1215481276950380664");
+		const role3 = guild.roles.cache.get("1340955684836999269");
+
+		if (!guild || !role1 || !role2 || !role3) return;
+
+		// Traer todos los miembros
+		const members = await guild.members.fetch();
+
+		const response = await openai.responses.create({
+			model: "gpt-4o-mini",
+			input: "Genera un tip sorprendente y práctico sobre creación de contenido digital. Debe explicar por qué el contenido conecta mejor cuando se centra en la audiencia y no en el creador, con 2–3 consejos aplicables. Usa un tono profesional y motivador, con cierre inspirador."
+		});
+
+		members.forEach(async (member) => {
+			if (
+				!member.user.bot &&
+				(member.roles.cache.has(role1.id) || member.roles.cache.has(role2.id))
+			) {
+				try {
+					await member.send(
+						{
+							"content": "",
+							"tts": false,
+							"embeds": [
+								{
+									"description": response.output_text,
+									"fields": [],
+									"image": {
+										"url": "https://media.discordapp.net/attachments/1331700618158669965/1417314700558991370/Banner_Message.png?ex=68ca08ad&is=68c8b72d&hm=613def45aac2099a3022074a2c5884405ceeb3d5040fed93f9e361a421bb4f8d&=&format=webp&quality=lossless&width=1100&height=618"
+									},
+									"title": `¡Hola, ${member?.user.displayName}! Te dejamos el tip diario de Content Hub Academy 🗯️`,
+									"color": 16737792
+								}
+							],
+							"components": [],
+							"actions": {},
+							"flags": 0
+						}
+					);
+					console.log(`Mensaje enviado a ${member.user.tag}`);
+				} catch (err) {
+					console.log(`❌ No pude enviar DM a ${member.user.tag}`);
+				}
+			}
+		});
+	});

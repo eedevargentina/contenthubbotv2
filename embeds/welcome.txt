@@ -1,0 +1,41 @@
+const embedData = {
+        embeds: [
+          {
+            title: "¡Le damos la bienvenida al BOT Oficial de Content HUB! 🚀",
+            description: "Hemos optado por una opción increible. Por crear nuestro bot oficial para que pueda ayudarnos en muchos ámbitos del servidor y la comunidad",
+            color: 0xf4b112, // Puedes usar cualquier valor RGB o hexadecimal aquí
+            footer: {
+                "text": "Content HUB © 2025",
+                "icon_url": "https://media.discordapp.net/attachments/1197653255526826034/1331695327497027699/LOGO-V3.png?ex=67928d6b&is=67913beb&hm=4369d20011f7f573d406bed1da3c1d2359448bad2f8e3837de6efb0e5309896b&=&format=webp&quality=lossless&width=394&height=400"
+              },
+            fields: [
+              {
+                name: "1. Nuevos ajustes ⚙️",
+                value: "Este bot nos ayudará a poder estar más organizados y que nada se pueda llegar a escapar en cuanto a cosas importantes.",
+                inline: false
+              },
+              {
+                name: "2. Consultas 📝",
+                value: "Puedes preguntarle al bot lo que quieras, siempre y cuando respete el formato del contenido y la comunidad.",
+                inline: false
+              },
+              {
+                name: "3. Configuración de ROLES 🎓",
+                value: "Una vez ingreses a la comunidad, se te asignara el rol automático, según el plan que hayas adquirido en la mentoría,",
+                inline: false
+              },
+              {
+                name: "4. Notificaciones automáticas 🚨",
+                value: "Se notificará automaticamente los horarios de las clases, cuando Balta suba nuevo video, y demás.",
+                inline: false
+              },
+              {
+                name: "5. Soporte 🎧",
+                value: "Se creara un ticket automático cuando una persona/usuario necesite ayuda para que alguien especializado en ese tema pueda ayudarlo.",
+                inline: false
+              },
+            ],
+            timestamp: new Date(), 
+          }
+        ]
+    };

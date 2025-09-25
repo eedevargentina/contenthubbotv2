@@ -1,0 +1,17 @@
+
+    if(message.content.startsWith(prefix)){
+        const args = message.content.slice(prefix.length).trim().split(/ +/);
+        const command = args.shift().toLowerCase();
+
+        if (command === 'sendwelcomemessagenow') {
+            const channelId = "1238615478184972318"
+            const channel = client.channels.cache.get(channelId);
+            channel.send(embedData)
+
+            const date = new Date()
+
+            message.reply(`Mensaje enviado con éxito! \n Se ha enviado el día **${date.toLocaleDateString()}** a las **${date.toLocaleTimeString()}** a ${channel}`)
+        } else {
+            message.reply('Comando no reconocido.');
+        }
+    }
